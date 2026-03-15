@@ -1,0 +1,21 @@
+filename = input("Enter the file name:")
+
+try:
+    with open(filename, "r", encoding="utf-8") as file:
+        text = file.read().lower()
+        words = text.split()
+
+        word_count = {}
+
+        for word in words:
+            if word in word_count:
+                word_count[word] += 1
+            else:
+                word_count[word] = 1
+
+        print("\nWord frequencies:\n")
+        for word, count in word_count.items():
+            print(word, ":", count)
+
+except FileNotFoundError:
+    print("File not found. Please check the file name.")
